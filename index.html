@@ -1,0 +1,1138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Antimatter AI - Competitive Matrix</title>
+    <style>
+        :root {
+            --color-white: rgba(255, 255, 255, 1);
+            --color-black: rgba(0, 0, 0, 1);
+            --color-cream-50: rgba(252, 252, 249, 1);
+            --color-gray-300: rgba(167, 169, 169, 1);
+            --color-slate-500: rgba(98, 108, 113, 1);
+            --color-brown-600: rgba(94, 82, 64, 1);
+            --color-charcoal-700: rgba(31, 33, 33, 1);
+            --color-teal-500: rgba(33, 128, 141, 1);
+            --color-teal-600: rgba(29, 116, 128, 1);
+            --color-teal-700: rgba(26, 104, 115, 1);
+            --color-red-400: rgba(255, 84, 89, 1);
+            --color-red-500: rgba(192, 21, 47, 1);
+            --color-orange-400: rgba(230, 129, 97, 1);
+            --color-background: var(--color-cream-50);
+            --color-text: var(--color-charcoal-700);
+            --color-primary: var(--color-teal-500);
+            --color-primary-hover: var(--color-teal-600);
+            --space-16: 16px;
+            --space-20: 20px;
+            --space-24: 24px;
+            --space-32: 32px;
+            --radius-base: 8px;
+            --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.04), 0 1px 2px rgba(0, 0, 0, 0.02);
+        }
+        
+        * {
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+            margin: 0;
+            padding: var(--space-20);
+            background: var(--color-background);
+            color: var(--color-text);
+        }
+        
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+        
+        header {
+            margin-bottom: var(--space-32);
+        }
+        
+        h1 {
+            font-size: 32px;
+            margin: 0 0 8px 0;
+            color: var(--color-primary);
+        }
+        
+        .subtitle {
+            font-size: 14px;
+            color: var(--color-slate-500);
+            margin: 0;
+        }
+        
+        .controls {
+            display: flex;
+            gap: var(--space-16);
+            margin-bottom: var(--space-24);
+            flex-wrap: wrap;
+        }
+        
+        .btn {
+            padding: 8px 16px;
+            border: 2px solid var(--color-primary);
+            background: var(--color-white);
+            color: var(--color-primary);
+            border-radius: var(--radius-base);
+            cursor: pointer;
+            font-weight: 500;
+            font-size: 13px;
+            transition: all 150ms;
+        }
+        
+        .btn:hover {
+            background: var(--color-primary);
+            color: var(--color-white);
+        }
+        
+        .btn.active {
+            background: var(--color-primary);
+            color: var(--color-white);
+        }
+        
+        .view-section {
+            display: none;
+        }
+        
+        .view-section.active {
+            display: block;
+        }
+        
+        .matrix-container {
+            background: var(--color-white);
+            border-radius: var(--radius-base);
+            padding: var(--space-20);
+            box-shadow: var(--shadow-sm);
+            overflow-x: auto;
+        }
+        
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 12px;
+        }
+        
+        th {
+            text-align: left;
+            padding: var(--space-16);
+            background: var(--color-primary);
+            color: var(--color-white);
+            font-weight: 600;
+            min-width: 150px;
+        }
+        
+        td {
+            padding: var(--space-16);
+            border-bottom: 1px solid rgba(0, 0, 0, 0.05);
+        }
+        
+        tr:last-child td {
+            border-bottom: none;
+        }
+        
+        .capability-label {
+            font-weight: 600;
+            color: var(--color-text);
+            min-width: 200px;
+        }
+        
+        .score-cell {
+            text-align: center;
+            font-weight: 600;
+            min-width: 60px;
+        }
+        
+        .score-1 {
+            background: rgba(192, 21, 47, 0.15);
+            color: var(--color-red-500);
+        }
+        
+        .score-2 {
+            background: rgba(230, 129, 97, 0.15);
+            color: var(--color-orange-400);
+        }
+        
+        .score-3 {
+            background: rgba(255, 235, 59, 0.15);
+            color: #F59E1F;
+        }
+        
+        .score-4 {
+            background: rgba(76, 175, 80, 0.15);
+            color: #4CAF50;
+        }
+        
+        .score-5 {
+            background: rgba(33, 128, 141, 0.15);
+            color: var(--color-primary);
+        }
+        
+        .card {
+            background: var(--color-white);
+            border-radius: var(--radius-base);
+            padding: var(--space-20);
+            margin-bottom: var(--space-20);
+            box-shadow: var(--shadow-sm);
+        }
+        
+        .card h3 {
+            margin: 0 0 var(--space-16) 0;
+            font-size: 16px;
+            color: var(--color-primary);
+        }
+        
+        .card-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: var(--space-16);
+        }
+        
+        .competitor-profile {
+            padding: var(--space-16);
+            border: 1px solid rgba(0, 0, 0, 0.08);
+            border-radius: var(--radius-base);
+        }
+        
+        .competitor-name {
+            font-weight: 600;
+            color: var(--color-text);
+            margin-bottom: 4px;
+        }
+        
+        .metric-label {
+            font-size: 11px;
+            color: var(--color-slate-500);
+            text-transform: uppercase;
+            margin-top: 8px;
+            margin-bottom: 2px;
+        }
+        
+        .metric-value {
+            font-size: 13px;
+            font-weight: 600;
+            color: var(--color-primary);
+        }
+        
+        .legend {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: var(--space-16);
+            margin-top: var(--space-20);
+            padding-top: var(--space-20);
+            border-top: 1px solid rgba(0, 0, 0, 0.05);
+            font-size: 12px;
+        }
+        
+        .legend-item {
+            display: flex;
+            gap: 8px;
+        }
+        
+        .legend-color {
+            width: 24px;
+            height: 24px;
+            border-radius: 4px;
+            flex-shrink: 0;
+        }
+        
+        .advantage-list, .gap-list {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+        }
+        
+        .advantage-list li, .gap-list li {
+            padding: 8px 0;
+            border-bottom: 1px solid rgba(0, 0, 0, 0.05);
+            font-size: 13px;
+        }
+        
+        .advantage-list li:before {
+            content: "✓ ";
+            color: var(--color-primary);
+            font-weight: bold;
+            margin-right: 8px;
+        }
+        
+        .gap-list li:before {
+            content: "○ ";
+            color: var(--color-orange-400);
+            margin-right: 8px;
+        }
+        
+        .trend-badge {
+            display: inline-block;
+            background: rgba(33, 128, 141, 0.1);
+            color: var(--color-primary);
+            padding: 4px 8px;
+            border-radius: 4px;
+            font-size: 11px;
+            font-weight: 600;
+            margin-bottom: 4px;
+        }
+        
+        .antimatter-highlight {
+            background: rgba(33, 128, 141, 0.08);
+            border-left: 4px solid var(--color-primary);
+        }
+        
+        .filter-controls {
+            background: rgba(33, 128, 141, 0.05);
+            padding: var(--space-16);
+            border-radius: var(--radius-base);
+            margin-bottom: var(--space-20);
+            font-size: 12px;
+        }
+        
+        .filter-controls label {
+            display: inline-block;
+            margin-right: var(--space-16);
+            font-size: 13px;
+        }
+        
+        .filter-controls input[type="radio"] {
+            margin-right: 6px;
+            cursor: pointer;
+        }
+        
+        .feature-checkbox {
+            display: inline-flex;
+            align-items: center;
+            padding: 8px 12px;
+            background: var(--color-white);
+            border: 1px solid rgba(33, 128, 141, 0.2);
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 12px;
+            transition: all 150ms;
+        }
+        
+        .feature-checkbox:hover {
+            border-color: var(--color-primary);
+            background: rgba(33, 128, 141, 0.05);
+        }
+        
+        .feature-checkbox.selected {
+            background: var(--color-primary);
+            color: var(--color-white);
+            border-color: var(--color-primary);
+        }
+        
+        .feature-checkbox input[type="checkbox"] {
+            margin-right: 6px;
+            cursor: pointer;
+        }
+        
+        .company-toggle {
+            display: inline-flex;
+            align-items: center;
+            padding: 8px 12px;
+            background: var(--color-white);
+            border: 1px solid rgba(0, 0, 0, 0.1);
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 12px;
+            transition: all 150ms;
+        }
+        
+        .company-toggle:hover {
+            border-color: var(--color-primary);
+            background: rgba(33, 128, 141, 0.05);
+        }
+        
+        .company-toggle.hidden {
+            opacity: 0.4;
+            background: rgba(0, 0, 0, 0.05);
+        }
+        
+        .company-toggle input[type="checkbox"] {
+            margin-right: 6px;
+            cursor: pointer;
+        }
+        
+        .feature-selector {
+            margin-bottom: 20px;
+            padding: 16px;
+            background: rgba(255, 255, 255, 0.5);
+            border-radius: var(--radius-base);
+        }
+        
+        .company-selector {
+            margin-bottom: 20px;
+            padding: 16px;
+            background: rgba(255, 255, 255, 0.5);
+            border-radius: var(--radius-base);
+        }
+        
+        .comparison-breakdown {
+            margin-top: 16px;
+            padding: 12px;
+            background: rgba(33, 128, 141, 0.05);
+            border-left: 3px solid var(--color-primary);
+            border-radius: 4px;
+            font-size: 12px;
+        }
+        
+        .comparison-breakdown li {
+            margin: 4px 0;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🎯 Antimatter AI Competitive Matrix</h1>
+            <p class="subtitle">Interactive Comparison | Agentic AI & Generative UI Landscape 2025</p>
+        </header>
+        
+        <div class="controls">
+            <button class="btn active" onclick="switchView('matrix')">Interactive Matrix</button>
+            <button class="btn" onclick="switchView('competitors')">Competitor Profiles</button>
+            <button class="btn" onclick="switchView('positioning')">Positioning Analysis</button>
+        </div>
+        
+        <!-- INTERACTIVE MATRIX -->
+        <div id="matrix" class="view-section active">
+            <div class="matrix-container">
+                <h2 style="margin-top: 0;">Interactive Feature Selection Matrix</h2>
+                <p style="margin: 0 0 16px 0; font-size: 13px; color: var(--color-slate-500);">Click capabilities/use cases below to filter and compare. Click company columns to toggle visibility.</p>
+                
+                <div class="filter-controls">
+                    <div>
+                        <strong style="font-size: 12px;">Filter by Type:</strong>
+                        <label style="margin-right: 16px; cursor: pointer;"><input type="radio" name="filterType" value="capabilities" checked onchange="updateMatrix()"> Capabilities</label>
+                        <label style="cursor: pointer;"><input type="radio" name="filterType" value="usecase" onchange="updateMatrix()"> Use Cases</label>
+                    </div>
+                </div>
+                
+                <div class="feature-selector">
+                    <div id="featureList" style="display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 8px; margin-bottom: 16px;"></div>
+                </div>
+                
+                <div class="company-selector">
+                    <strong style="font-size: 12px; margin-bottom: 8px; display: block;">Toggle Companies:</strong>
+                    <div id="companyToggles" style="display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 8px; margin-bottom: 16px;"></div>
+                </div>
+                
+                <table id="dynamicMatrix">
+                    <thead>
+                        <tr>
+                            <th>Capability</th>
+                            <th>Antimatter AI</th>
+                            <th>HUME AI</th>
+                            <th>Thesys</th>
+                            <th>Vapi</th>
+                            <th>ElevenLabs</th>
+                            <th>Cartesia AI</th>
+                            <th>Retell AI</th>
+                            <th>Bland AI</th>
+                            <th>Cognigy</th>
+                            <th>Lindy</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td class="capability-label">Voice Latency (&lt;100ms target)</td>
+                            <td class="score-cell score-5">5</td>
+                            <td class="score-cell score-4">4</td>
+                            <td class="score-cell score-2">2</td>
+                            <td class="score-cell score-5">5</td>
+                            <td class="score-cell score-1">1</td>
+                            <td class="score-cell score-5">5</td>
+                            <td class="score-cell score-4">4</td>
+                            <td class="score-cell score-4">4</td>
+                            <td class="score-cell score-2">2</td>
+                            <td class="score-cell score-4">4</td>
+                        </tr>
+                        <tr>
+                            <td class="capability-label">Voice Quality/Realism</td>
+                            <td class="score-cell score-5">5</td>
+                            <td class="score-cell score-5">5</td>
+                            <td class="score-cell score-2">2</td>
+                            <td class="score-cell score-4">4</td>
+                            <td class="score-cell score-5">5</td>
+                            <td class="score-cell score-4">4</td>
+                            <td class="score-cell score-4">4</td>
+                            <td class="score-cell score-4">4</td>
+                            <td class="score-cell score-4">4</td>
+                            <td class="score-cell score-4">4</td>
+                        </tr>
+                        <tr>
+                            <td class="capability-label">Real-time Personalization</td>
+                            <td class="score-cell score-5">5</td>
+                            <td class="score-cell score-3">3</td>
+                            <td class="score-cell score-5">5</td>
+                            <td class="score-cell score-4">4</td>
+                            <td class="score-cell score-1">1</td>
+                            <td class="score-cell score-3">3</td>
+                            <td class="score-cell score-3">3</td>
+                            <td class="score-cell score-3">3</td>
+                            <td class="score-cell score-4">4</td>
+                            <td class="score-cell score-4">4</td>
+                        </tr>
+                        <tr>
+                            <td class="capability-label">Multimodal Support (voice+text+context)</td>
+                            <td class="score-cell score-5">5</td>
+                            <td class="score-cell score-2">2</td>
+                            <td class="score-cell score-4">4</td>
+                            <td class="score-cell score-3">3</td>
+                            <td class="score-cell score-1">1</td>
+                            <td class="score-cell score-4">4</td>
+                            <td class="score-cell score-4">4</td>
+                            <td class="score-cell score-3">3</td>
+                            <td class="score-cell score-4">4</td>
+                            <td class="score-cell score-3">3</td>
+                        </tr>
+                        <tr>
+                            <td class="capability-label">Generative UI Capabilities</td>
+                            <td class="score-cell score-5">5</td>
+                            <td class="score-cell score-1">1</td>
+                            <td class="score-cell score-5">5</td>
+                            <td class="score-cell score-1">1</td>
+                            <td class="score-cell score-1">1</td>
+                            <td class="score-cell score-1">1</td>
+                            <td class="score-cell score-1">1</td>
+                            <td class="score-cell score-1">1</td>
+                            <td class="score-cell score-2">2</td>
+                            <td class="score-cell score-2">2</td>
+                        </tr>
+                        <tr>
+                            <td class="capability-label">Edge Inference Support</td>
+                            <td class="score-cell score-5">5</td>
+                            <td class="score-cell score-2">2</td>
+                            <td class="score-cell score-1">1</td>
+                            <td class="score-cell score-3">3</td>
+                            <td class="score-cell score-1">1</td>
+                            <td class="score-cell score-2">2</td>
+                            <td class="score-cell score-1">1</td>
+                            <td class="score-cell score-1">1</td>
+                            <td class="score-cell score-3">3</td>
+                            <td class="score-cell score-2">2</td>
+                        </tr>
+                        <tr>
+                            <td class="capability-label">RAG/Knowledge Integration</td>
+                            <td class="score-cell score-5">5</td>
+                            <td class="score-cell score-2">2</td>
+                            <td class="score-cell score-4">4</td>
+                            <td class="score-cell score-3">3</td>
+                            <td class="score-cell score-1">1</td>
+                            <td class="score-cell score-2">2</td>
+                            <td class="score-cell score-2">2</td>
+                            <td class="score-cell score-2">2</td>
+                            <td class="score-cell score-4">4</td>
+                            <td class="score-cell score-2">2</td>
+                        </tr>
+                        <tr>
+                            <td class="capability-label">Custom Model Fine-tuning</td>
+                            <td class="score-cell score-5">5</td>
+                            <td class="score-cell score-3">3</td>
+                            <td class="score-cell score-4">4</td>
+                            <td class="score-cell score-4">4</td>
+                            <td class="score-cell score-1">1</td>
+                            <td class="score-cell score-2">2</td>
+                            <td class="score-cell score-2">2</td>
+                            <td class="score-cell score-1">1</td>
+                            <td class="score-cell score-4">4</td>
+                            <td class="score-cell score-2">2</td>
+                        </tr>
+                        <tr>
+                            <td class="capability-label">Data Privacy & Compliance</td>
+                            <td class="score-cell score-5">5</td>
+                            <td class="score-cell score-4">4</td>
+                            <td class="score-cell score-2">2</td>
+                            <td class="score-cell score-4">4</td>
+                            <td class="score-cell score-3">3</td>
+                            <td class="score-cell score-4">4</td>
+                            <td class="score-cell score-4">4</td>
+                            <td class="score-cell score-3">3</td>
+                            <td class="score-cell score-5">5</td>
+                            <td class="score-cell score-2">2</td>
+                        </tr>
+                        <tr>
+                            <td class="capability-label">Enterprise Support & SLAs</td>
+                            <td class="score-cell score-5">5</td>
+                            <td class="score-cell score-4">4</td>
+                            <td class="score-cell score-3">3</td>
+                            <td class="score-cell score-4">4</td>
+                            <td class="score-cell score-2">2</td>
+                            <td class="score-cell score-3">3</td>
+                            <td class="score-cell score-5">5</td>
+                            <td class="score-cell score-3">3</td>
+                            <td class="score-cell score-5">5</td>
+                            <td class="score-cell score-4">4</td>
+                        </tr>
+                        <tr>
+                            <td class="capability-label">API Flexibility & Customization</td>
+                            <td class="score-cell score-5">5</td>
+                            <td class="score-cell score-3">3</td>
+                            <td class="score-cell score-5">5</td>
+                            <td class="score-cell score-5">5</td>
+                            <td class="score-cell score-3">3</td>
+                            <td class="score-cell score-3">3</td>
+                            <td class="score-cell score-3">3</td>
+                            <td class="score-cell score-3">3</td>
+                            <td class="score-cell score-4">4</td>
+                            <td class="score-cell score-2">2</td>
+                        </tr>
+                        <tr>
+                            <td class="capability-label">No-code/Low-code Options</td>
+                            <td class="score-cell score-2">2</td>
+                            <td class="score-cell score-2">2</td>
+                            <td class="score-cell score-4">4</td>
+                            <td class="score-cell score-2">2</td>
+                            <td class="score-cell score-1">1</td>
+                            <td class="score-cell score-1">1</td>
+                            <td class="score-cell score-2">2</td>
+                            <td class="score-cell score-2">2</td>
+                            <td class="score-cell score-4">4</td>
+                            <td class="score-cell score-5">5</td>
+                        </tr>
+                        <tr>
+                            <td class="capability-label">Concurrent Call Scaling</td>
+                            <td class="score-cell score-5">5</td>
+                            <td class="score-cell score-4">4</td>
+                            <td class="score-cell score-2">2</td>
+                            <td class="score-cell score-5">5</td>
+                            <td class="score-cell score-2">2</td>
+                            <td class="score-cell score-4">4</td>
+                            <td class="score-cell score-4">4</td>
+                            <td class="score-cell score-4">4</td>
+                            <td class="score-cell score-5">5</td>
+                            <td class="score-cell score-3">3</td>
+                        </tr>
+                        <tr>
+                            <td class="capability-label">Developer Experience</td>
+                            <td class="score-cell score-4">4</td>
+                            <td class="score-cell score-4">4</td>
+                            <td class="score-cell score-5">5</td>
+                            <td class="score-cell score-5">5</td>
+                            <td class="score-cell score-3">3</td>
+                            <td class="score-cell score-3">3</td>
+                            <td class="score-cell score-3">3</td>
+                            <td class="score-cell score-2">2</td>
+                            <td class="score-cell score-4">4</td>
+                            <td class="score-cell score-4">4</td>
+                        </tr>
+                        <tr>
+                            <td class="capability-label">Cost Efficiency (per interaction)</td>
+                            <td class="score-cell score-5">5</td>
+                            <td class="score-cell score-3">3</td>
+                            <td class="score-cell score-4">4</td>
+                            <td class="score-cell score-4">4</td>
+                            <td class="score-cell score-3">3</td>
+                            <td class="score-cell score-4">4</td>
+                            <td class="score-cell score-3">3</td>
+                            <td class="score-cell score-4">4</td>
+                            <td class="score-cell score-3">3</td>
+                            <td class="score-cell score-4">4</td>
+                        </tr>
+                    </tbody>
+                </table>
+                
+                <div class="legend">
+                    <div class="legend-item">
+                        <div class="legend-color" style="background: rgba(33, 128, 141, 0.15);"></div>
+                        <div><strong>5 - Leader:</strong> Best-in-class capability</div>
+                    </div>
+                    <div class="legend-item">
+                        <div class="legend-color" style="background: rgba(76, 175, 80, 0.15);"></div>
+                        <div><strong>4 - Strong:</strong> Competitive strength</div>
+                    </div>
+                    <div class="legend-item">
+                        <div class="legend-color" style="background: rgba(255, 235, 59, 0.15);"></div>
+                        <div><strong>3 - Competitive:</strong> Market standard</div>
+                    </div>
+                    <div class="legend-item">
+                        <div class="legend-color" style="background: rgba(230, 129, 97, 0.15);"></div>
+                        <div><strong>2 - Developing:</strong> Growth area</div>
+                    </div>
+                    <div class="legend-item">
+                        <div class="legend-color" style="background: rgba(192, 21, 47, 0.15);"></div>
+                        <div><strong>1 - Weak:</strong> Not a focus area</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- ANALYSIS PANEL -->
+        <div id="analysisPanel" class="view-section" style="margin-top: 24px;">
+            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 20px;">
+                <div class="card">
+                    <h3>Antimatter AI Analysis</h3>
+                    <div id="antimatterAnalysis" style="font-size: 13px; line-height: 1.6;">
+                        <div class="metric-label">HITS</div>
+                        <ul id="antimatterHits" style="list-style: none; padding: 0; margin: 0 0 16px 0; font-size: 13px;"></ul>
+                        <div class="metric-label">GAPS</div>
+                        <ul id="antimatterGaps" style="list-style: none; padding: 0; margin: 0; font-size: 13px;"></ul>
+                    </div>
+                </div>
+                
+                <div class="card">
+                    <h3>Competitive Comparison</h3>
+                    <div id="competitiveAnalysis" style="font-size: 13px; line-height: 1.6;">
+                        <div id="topCompetitors"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- COMPETITOR PROFILES -->
+        <div id="competitors" class="view-section">
+            <div class="card antimatter-highlight">
+                <h3>Antimatter AI - Your Competitive Position</h3>
+                <div class="card-grid">
+                    <div class="competitor-profile">
+                        <div class="competitor-name">🎯 ANTIMATTER AI</div>
+                        <div class="metric-label">Focus</div>
+                        <div class="metric-value">Hybrid Edge-Cloud Agentic AI Platform</div>
+                        <div class="metric-label">Voice Provider</div>
+                        <div class="metric-value">HUME EVI (Empathic AI)</div>
+                        <div class="metric-label">Generative UI</div>
+                        <div class="metric-value">Thesys/C1 API + React SDK</div>
+                        <div class="metric-label">Infrastructure</div>
+                        <div class="metric-value">Akamai Edge + Blackwell GPU</div>
+                        <div class="metric-label">Latency Target</div>
+                        <div class="metric-value">Sub-150ms (edge-optimized)</div>
+                        <div class="metric-label">Key Strength</div>
+                        <div class="metric-value">Only integrated voice + UI player with edge AI</div>
+                    </div>
+                </div>
+            </div>
+            
+            <h3 style="margin-top: 32px;">Major Competitors</h3>
+            <div class="card-grid">
+                <div class="card">
+                    <h3>HUME AI</h3>
+                    <div class="metric-label">Founded</div>
+                    <div class="metric-value">2021 | San Francisco</div>
+                    <div class="metric-label">Focus</div>
+                    <div class="metric-value">Empathic Voice AI (EVI)</div>
+                    <div class="metric-label">Latency</div>
+                    <div class="metric-value">150-200ms</div>
+                    <div class="metric-label">Infrastructure</div>
+                    <div class="metric-value">Cloud-only</div>
+                    <div class="metric-label">Strength</div>
+                    <div class="metric-value">Emotional intelligence in voice</div>
+                    <div class="metric-label">Weakness</div>
+                    <div class="metric-value">No UI generation, no edge deployment</div>
+                </div>
+                
+                <div class="card">
+                    <h3>Thesys (C1)</h3>
+                    <div class="metric-label">Founded</div>
+                    <div class="metric-value">2023 | San Francisco</div>
+                    <div class="metric-label">Focus</div>
+                    <div class="metric-value">Generative UI API + React SDK</div>
+                    <div class="metric-label">Model Support</div>
+                    <div class="metric-value">Multi-LLM (OpenAI, Anthropic)</div>
+                    <div class="metric-label">Infrastructure</div>
+                    <div class="metric-value">Cloud-only</div>
+                    <div class="metric-label">Strength</div>
+                    <div class="metric-value">Dynamic UI generation, developer-friendly</div>
+                    <div class="metric-label">Weakness</div>
+                    <div class="metric-value">No voice integration, no edge deployment</div>
+                </div>
+                
+                <div class="card">
+                    <h3>Vapi</h3>
+                    <div class="metric-label">Founded</div>
+                    <div class="metric-value">2023 | San Francisco</div>
+                    <div class="metric-label">Focus</div>
+                    <div class="metric-value">API-first voice agents</div>
+                    <div class="metric-label">Latency</div>
+                    <div class="metric-value">140ms (low-latency optimized)</div>
+                    <div class="metric-label">Pricing</div>
+                    <div class="metric-value">Pay-as-you-go ($0.05-0.20/min)</div>
+                    <div class="metric-label">Strength</div>
+                    <div class="metric-value">Flexible API, highly customizable</div>
+                    <div class="metric-label">Weakness</div>
+                    <div class="metric-value">No UI generation, cloud-only, limited enterprise features</div>
+                </div>
+                
+                <div class="card">
+                    <h3>Retell AI</h3>
+                    <div class="metric-label">Founded</div>
+                    <div class="metric-value">2023 | San Francisco</div>
+                    <div class="metric-label">Focus</div>
+                    <div class="metric-value">Regulated industries (HIPAA, compliance)</div>
+                    <div class="metric-label">Latency</div>
+                    <div class="metric-value">150-200ms</div>
+                    <div class="metric-label">Use Case</div>
+                    <div class="metric-value">Healthcare, banking, insurance</div>
+                    <div class="metric-label">Strength</div>
+                    <div class="metric-value">Compliance expertise, reliable for regulated sectors</div>
+                    <div class="metric-label">Weakness</div>
+                    <div class="metric-value">No UI generation, limited customization outside verticals</div>
+                </div>
+                
+                <div class="card">
+                    <h3>Cartesia AI</h3>
+                    <div class="metric-label">Founded</div>
+                    <div class="metric-value">2023 | San Francisco</div>
+                    <div class="metric-label">Focus</div>
+                    <div class="metric-value">Ultra-low latency voice</div>
+                    <div class="metric-label">Latency</div>
+                    <div class="metric-value">&lt;100ms (fastest in class)</div>
+                    <div class="metric-label">Strength</div>
+                    <div class="metric-value">Sub-100ms latency enables real-time flow</div>
+                    <div class="metric-label">Weakness</div>
+                    <div class="metric-value">Latency focus only, no UI, limited customization</div>
+                </div>
+                
+                <div class="card">
+                    <h3>ElevenLabs</h3>
+                    <div class="metric-label">Founded</div>
+                    <div class="metric-value">2022 | Dublin</div>
+                    <div class="metric-label">Focus</div>
+                    <div class="metric-value">Premium text-to-speech voice quality</div>
+                    <div class="metric-label">Latency</div>
+                    <div class="metric-value">200ms+</div>
+                    <div class="metric-label">Key Feature</div>
+                    <div class="metric-value">Voice cloning, multi-language support</div>
+                    <div class="metric-label">Strength</div>
+                    <div class="metric-value">Best voice quality, voice cloning capabilities</div>
+                    <div class="metric-label">Weakness</div>
+                    <div class="metric-value">TTS-only, high latency, no agent logic</div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- POSITIONING ANALYSIS -->
+        <div id="positioning" class="view-section">
+            <div class="card">
+                <h3>Antimatter AI: Key Competitive Advantages</h3>
+                <ul class="advantage-list">
+                    <li><strong>Only integrated voice + UI player:</strong> Combined HUME EVI + Thesys C1 in single platform for cohesive agentic AI experience</li>
+                    <li><strong>Hybrid edge-cloud architecture:</strong> Sub-150ms latency with full customization—competitors are cloud-only or edge-only</li>
+                    <li><strong>GPU-accelerated inference at edge:</strong> NVIDIA Blackwell at edge reduces cloud dependency by 80-90% vs competitors</li>
+                    <li><strong>Custom RAG implementation:</strong> Vertical-specific knowledge integration—competitors offer generic solutions</li>
+                    <li><strong>Full data residency control:</strong> GDPR, HIPAA, data sovereignty compliance—edge deployment keeps data on-premises</li>
+                    <li><strong>Empathic + adaptive experience:</strong> Emotional AI voice agents + dynamic UI adapt to user context in real-time</li>
+                    <li><strong>Akamai edge distribution:</strong> Geographic distribution reduces latency globally, improves reliability</li>
+                    <li><strong>No vendor lock-in:</strong> Modular stack, customer-controlled infrastructure vs proprietary platforms</li>
+                    <li><strong>Unified platform:</strong> One vendor for voice + UI + edge + compliance vs managing 3-5 separate vendors</li>
+                    <li><strong>Cost efficiency:</strong> Edge inference reduces per-call costs significantly vs pure cloud competitors</li>
+                </ul>
+            </div>
+            
+            <div class="card">
+                <h3>Identified Gaps & Competitive Weaknesses</h3>
+                <ul class="gap-list">
+                    <li><strong>Brand presence:</strong> Smaller vs established players (HUME, ElevenLabs)—build public case studies/social proof</li>
+                    <li><strong>Low-cost entry:</strong> Enterprise-only pricing vs freemium options (Thesys, Vapi)—consider developer tier</li>
+                    <li><strong>Vertical specialization:</strong> Less specialized depth than Retell (healthcare) or Cognigy (enterprise contact centers)</li>
+                    <li><strong>Setup complexity:</strong> Edge deployment requires more technical expertise vs no-code (Lindy, Streamlit)</li>
+                    <li><strong>Community/ecosystem:</strong> Smaller developer community vs larger platforms with public SDKs/APIs</li>
+                    <li><strong>Launch velocity:</strong> Established players have more market traction and integrations</li>
+                    <li><strong>Marketing reach:</strong> Less brand recognition among SMBs vs enterprise segments</li>
+                </ul>
+            </div>
+            
+            <div class="card">
+                <h3>2025 Market Trends Favoring Antimatter</h3>
+                <div style="margin-bottom: 16px;">
+                    <span class="trend-badge">MARKET SHIFT</span>
+                    <p style="margin: 8px 0; font-size: 13px;"><strong>Edge inference becoming table stakes:</strong> Enterprises expect sub-150ms latency—your edge-cloud hybrid is competitive advantage.</p>
+                </div>
+                <div style="margin-bottom: 16px;">
+                    <span class="trend-badge">MARKET SHIFT</span>
+                    <p style="margin: 8px 0; font-size: 13px;"><strong>Voice + UI integration demanded:</strong> Customers building agentic apps want unified stack—you're the only player offering this.</p>
+                </div>
+                <div style="margin-bottom: 16px;">
+                    <span class="trend-badge">MARKET SHIFT</span>
+                    <p style="margin: 8px 0; font-size: 13px;"><strong>Compliance/data residency as procurement blocker:</strong> GDPR, HIPAA non-negotiable—your edge-capable architecture differentiates.</p>
+                </div>
+                <div style="margin-bottom: 16px;">
+                    <span class="trend-badge">MARKET SHIFT</span>
+                    <p style="margin: 8px 0; font-size: 13px;"><strong>Cost pressure for per-interaction pricing:</strong> Edge inference reduces cloud costs 80-90%—your infrastructure advantage compounds ROI.</p>
+                </div>
+                <div style="margin-bottom: 16px;">
+                    <span class="trend-badge">MARKET SHIFT</span>
+                    <p style="margin: 8px 0; font-size: 13px;"><strong>Vertical-specific RAG training:</strong> Custom knowledge bases differentiating providers—your enterprise focus plays here.</p>
+                </div>
+            </div>
+            
+            <div class="card">
+                <h3>Competitive Positioning Strategy</h3>
+                <h4 style="margin: 16px 0 8px 0; font-size: 14px; color: var(--color-primary);">Position Against Pure-Play Competitors:</h4>
+                <ul style="list-style: none; padding: 0; margin: 0; font-size: 13px;">
+                    <li style="padding: 8px 0; border-bottom: 1px solid rgba(0, 0, 0, 0.05);">vs HUME: <strong>"HUME + Thesys + Edge Infrastructure"</strong> — All three in one platform with unified pricing</li>
+                    <li style="padding: 8px 0; border-bottom: 1px solid rgba(0, 0, 0, 0.05);">vs Thesys: <strong>"Voice + UI, edge-optimized"</strong> — Add empathic voice to their gen UI, enable edge deployment</li>
+                    <li style="padding: 8px 0; border-bottom: 1px solid rgba(0, 0, 0, 0.05);">vs Vapi: <strong>"Vapi + Generative UI + Custom RAG"</strong> — All their customization + adaptive UI + domain knowledge</li>
+                    <li style="padding: 8px 0; border-bottom: 1px solid rgba(0, 0, 0, 0.05);">vs Retell: <strong>"Retell-grade compliance + edge + UI"</strong> — Match their compliance, add edge speed + gen UI</li>
+                    <li style="padding: 8px 0;">vs Cognigy: <strong>"Enterprise-grade but 5x simpler, edge-first"</strong> — Their complexity is your opportunity; edge + AI simplicity</li>
+                </ul>
+                
+                <h4 style="margin: 16px 0 8px 0; font-size: 14px; color: var(--color-primary);">Sales Messaging:</h4>
+                <p style="margin: 8px 0; font-size: 13px;"><strong>"Stop stitching together voice, UI, and edge infrastructure. We're the platform that does all three—empathic voice agents + adaptive UIs + sub-150ms latency + full compliance + custom RAG for your domain."</strong></p>
+                
+                <h4 style="margin: 16px 0 8px 0; font-size: 14px; color: var(--color-primary);">Target Customer Profile:</h4>
+                <p style="margin: 8px 0; font-size: 13px;">Enterprises building agentic AI solutions in regulated industries (healthcare, finance, legal) that need: (1) <strong>voice + UI integration</strong>, (2) <strong>sub-150ms latency</strong> for natural interactions, (3) <strong>data residency/compliance</strong>, and (4) <strong>custom RAG for domain knowledge</strong>.</p>
+            </div>
+        </div>
+    </div>
+    
+    <script>
+        // Data
+        const matrixData = {
+            capabilities: [
+                "Voice Latency (<100ms target)",
+                "Voice Quality/Realism",
+                "Real-time Personalization",
+                "Multimodal Support (voice+text+context)",
+                "Generative UI Capabilities",
+                "Edge Inference Support",
+                "RAG/Knowledge Integration",
+                "Custom Model Fine-tuning",
+                "Data Privacy & Compliance",
+                "Enterprise Support & SLAs",
+                "API Flexibility & Customization",
+                "No-code/Low-code Options",
+                "Concurrent Call Scaling",
+                "Developer Experience",
+                "Cost Efficiency (per interaction)"
+            ],
+            usecase: [
+                "Sales Automation & Lead Gen",
+                "Customer Support & Routing",
+                "Generative UI Apps & Dashboards",
+                "RAG-Based Q&A Systems",
+                "Hybrid Edge-Cloud Deployment",
+                "Regulated Industries (HIPAA, GDPR)"
+            ],
+            companies: [
+                "Antimatter AI", "HUME AI", "Thesys", "Vapi", "ElevenLabs", 
+                "Cartesia AI", "Retell AI", "Bland AI", "Cognigy", "Lindy"
+            ],
+            scores: {
+                capabilities: {
+                    "Voice Latency (<100ms target)": [5, 4, 2, 5, 1, 5, 4, 4, 2, 4],
+                    "Voice Quality/Realism": [5, 5, 2, 4, 5, 4, 4, 4, 4, 4],
+                    "Real-time Personalization": [5, 3, 5, 4, 1, 3, 3, 3, 4, 4],
+                    "Multimodal Support (voice+text+context)": [5, 2, 4, 3, 1, 4, 4, 3, 4, 3],
+                    "Generative UI Capabilities": [5, 1, 5, 1, 1, 1, 1, 1, 2, 2],
+                    "Edge Inference Support": [5, 2, 1, 3, 1, 2, 1, 1, 3, 2],
+                    "RAG/Knowledge Integration": [5, 2, 4, 3, 1, 2, 2, 2, 4, 2],
+                    "Custom Model Fine-tuning": [5, 3, 4, 4, 1, 2, 2, 1, 4, 2],
+                    "Data Privacy & Compliance": [5, 4, 2, 4, 3, 4, 4, 3, 5, 2],
+                    "Enterprise Support & SLAs": [5, 4, 3, 4, 2, 3, 5, 3, 5, 4],
+                    "API Flexibility & Customization": [5, 3, 5, 5, 3, 3, 3, 3, 4, 2],
+                    "No-code/Low-code Options": [2, 2, 4, 2, 1, 1, 2, 2, 4, 5],
+                    "Concurrent Call Scaling": [5, 4, 2, 5, 2, 4, 4, 4, 5, 3],
+                    "Developer Experience": [4, 4, 5, 5, 3, 3, 3, 2, 4, 4],
+                    "Cost Efficiency (per interaction)": [5, 3, 4, 4, 3, 4, 3, 4, 3, 4]
+                },
+                usecase: {
+                    "Sales Automation & Lead Gen": [5, 4, 2, 5, 1, 3, 3, 5, 4, 4],
+                    "Customer Support & Routing": [5, 5, 3, 4, 1, 3, 5, 3, 5, 4],
+                    "Generative UI Apps & Dashboards": [5, 1, 5, 1, 1, 1, 1, 1, 2, 2],
+                    "RAG-Based Q&A Systems": [5, 2, 4, 3, 1, 2, 2, 2, 4, 2],
+                    "Hybrid Edge-Cloud Deployment": [5, 1, 1, 1, 1, 2, 1, 1, 3, 1],
+                    "Regulated Industries (HIPAA, GDPR)": [5, 3, 2, 2, 2, 2, 5, 2, 5, 2]
+                }
+            },
+            details: {
+                "Antimatter AI": { color: "#218D8D", focus: "Hybrid Edge-Cloud Platform", strength: "Voice + UI + Edge + Compliance" },
+                "HUME AI": { color: "#FF6B6B", focus: "Empathic Voice AI", strength: "Emotional intelligence" },
+                "Thesys": { color: "#4A90E2", focus: "Generative UI", strength: "Dynamic UI generation" },
+                "Vapi": { color: "#7B68EE", focus: "API-first Voice", strength: "Customizable voice agents" },
+                "ElevenLabs": { color: "#F5A623", focus: "Premium Voice Quality", strength: "Voice cloning & quality" },
+                "Cartesia AI": { color: "#50E3C2", focus: "Ultra-low Latency", strength: "Sub-100ms latency" },
+                "Retell AI": { color: "#B8E986", focus: "Regulated Industries", strength: "HIPAA & compliance" },
+                "Bland AI": { color: "#FF6666", focus: "Outbound Voice API", strength: "Simple API" },
+                "Cognigy": { color: "#FFC700", focus: "Enterprise Automation", strength: "Enterprise scale" },
+                "Lindy": { color: "#A29BFE", focus: "No-code Voice", strength: "Ease of use" }
+            }
+        };
+        
+        let selectedFeatures = new Set();
+        let visibleCompanies = new Set(matrixData.companies);
+        let currentFilterType = 'capabilities';
+        
+        // Initialize
+        function init() {
+            renderFeatureSelector();
+            renderCompanyToggles();
+            updateMatrix();
+        }
+        
+        function renderFeatureSelector() {
+            const container = document.getElementById('featureList');
+            const features = currentFilterType === 'capabilities' ? matrixData.capabilities : matrixData.usecase;
+            
+            container.innerHTML = '';
+            features.forEach((feature, idx) => {
+                const label = document.createElement('label');
+                label.className = 'feature-checkbox' + (selectedFeatures.has(idx) ? ' selected' : '');
+                label.innerHTML = `<input type="checkbox" ${selectedFeatures.has(idx) ? 'checked' : ''} onchange="toggleFeature(${idx})"> ${feature}`;
+                container.appendChild(label);
+            });
+        }
+        
+        function renderCompanyToggles() {
+            const container = document.getElementById('companyToggles');
+            container.innerHTML = '';
+            matrixData.companies.forEach(company => {
+                const label = document.createElement('label');
+                label.className = 'company-toggle' + (!visibleCompanies.has(company) ? ' hidden' : '');
+                label.innerHTML = `<input type="checkbox" ${visibleCompanies.has(company) ? 'checked' : ''} onchange="toggleCompany('${company}')"> ${company}`;
+                container.appendChild(label);
+            });
+        }
+        
+        function toggleFeature(idx) {
+            if (selectedFeatures.has(idx)) {
+                selectedFeatures.delete(idx);
+            } else {
+                selectedFeatures.add(idx);
+            }
+            renderFeatureSelector();
+            updateMatrix();
+        }
+        
+        function toggleCompany(company) {
+            if (visibleCompanies.has(company)) {
+                visibleCompanies.delete(company);
+            } else {
+                visibleCompanies.add(company);
+            }
+            renderCompanyToggles();
+            updateMatrix();
+        }
+        
+        function updateMatrix() {
+            const features = currentFilterType === 'capabilities' ? matrixData.capabilities : matrixData.usecase;
+            const scoreLookup = matrixData.scores[currentFilterType];
+            const filteredFeatures = selectedFeatures.size > 0 ? 
+                Array.from(selectedFeatures).map(i => features[i]) : 
+                features;
+            
+            const table = document.getElementById('dynamicMatrix');
+            let html = '<thead><tr><th>Feature</th>';
+            
+            matrixData.companies.forEach(company => {
+                if (visibleCompanies.has(company)) {
+                    html += `<th style="background: ${matrixData.details[company].color};">${company}</th>`;
+                }
+            });
+            html += '</tr></thead><tbody>';
+            
+            filteredFeatures.forEach(feature => {
+                const scores = scoreLookup[feature];
+                html += `<tr><td class="capability-label">${feature}</td>`;
+                matrixData.companies.forEach((company, idx) => {
+                    if (visibleCompanies.has(company)) {
+                        const score = scores[idx];
+                        html += `<td class="score-cell score-${score}">${score}</td>`;
+                    }
+                });
+                html += '</tr>';
+            });
+            html += '</tbody>';
+            
+            table.innerHTML = html;
+            updateAnalysis();
+        }
+        
+        function updateAnalysis() {
+            const features = currentFilterType === 'capabilities' ? matrixData.capabilities : matrixData.usecase;
+            const scoreLookup = matrixData.scores[currentFilterType];
+            const filteredFeatures = selectedFeatures.size > 0 ? 
+                Array.from(selectedFeatures).map(i => features[i]) : 
+                features;
+            
+            // Calculate Antimatter AI hits and gaps
+            let antimatterHits = [];
+            let antimatterGaps = [];
+            
+            filteredFeatures.forEach(feature => {
+                const antimatterScore = scoreLookup[feature][0];
+                if (antimatterScore >= 4) {
+                    antimatterHits.push(feature);
+                } else if (antimatterScore <= 2) {
+                    antimatterGaps.push(feature);
+                }
+            });
+            
+            document.getElementById('antimatterHits').innerHTML = antimatterHits.length > 0 
+                ? antimatterHits.map(f => `<li>✓ ${f}</li>`).join('')
+                : '<li style="color: var(--color-slate-500);">No strong hits in current filter</li>';
+            
+            document.getElementById('antimatterGaps').innerHTML = antimatterGaps.length > 0
+                ? antimatterGaps.map(f => `<li>○ ${f}</li>`).join('')
+                : '<li style="color: var(--color-slate-500);">No gaps in current filter</li>';
+            
+            // Find top competitors
+            let competitorComparison = [];
+            filteredFeatures.forEach(feature => {
+                const scores = scoreLookup[feature];
+                const antimatterScore = scores[0];
+                
+                matrixData.companies.slice(1).forEach((company, idx) => {
+                    if (visibleCompanies.has(company)) {
+                        const compScore = scores[idx + 1];
+                        const diff = antimatterScore - compScore;
+                        if (diff !== 0) {
+                            competitorComparison.push({ company, feature, antimatterScore, compScore, diff });
+                        }
+                    }
+                });
+            });
+            
+            const analysis = document.getElementById('competitiveAnalysis');
+            let html = '';
+            
+            // Where Antimatter wins
+            const wins = competitorComparison.filter(c => c.diff > 0).slice(0, 8);
+            if (wins.length > 0) {
+                html += '<div style="margin-bottom: 16px;"><strong style="color: var(--color-primary);">Where Antimatter Wins:</strong>';
+                wins.forEach(w => {
+                    html += `<div style="padding: 6px 0; font-size: 12px;">→ <strong>${w.feature}</strong> vs ${w.company} (${w.antimatterScore} vs ${w.compScore})</div>`;
+                });
+                html += '</div>';
+            }
+            
+            // Where Antimatter is competitive
+            const competitive = competitorComparison.filter(c => c.diff === 0).slice(0, 5);
+            if (competitive.length > 0) {
+                html += '<div style="margin-bottom: 16px;"><strong style="color: var(--color-orange-400);">Tied/Competitive:</strong>';
+                competitive.forEach(c => {
+                    html += `<div style="padding: 6px 0; font-size: 12px;">= <strong>${c.feature}</strong> vs ${c.company} (both ${c.antimatterScore})</div>`;
+                });
+                html += '</div>';
+            }
+            
+            // Where Antimatter trails
+            const trails = competitorComparison.filter(c => c.diff < 0).slice(0, 8);
+            if (trails.length > 0) {
+                html += '<div><strong style="color: var(--color-red-500);">Where Competitors Lead:</strong>';
+                trails.forEach(t => {
+                    html += `<div style="padding: 6px 0; font-size: 12px;">← <strong>${t.feature}</strong> vs ${t.company} (${t.antimatterScore} vs ${t.compScore})</div>`;
+                });
+                html += '</div>';
+            }
+            
+            analysis.innerHTML = html || '<p style="color: var(--color-slate-500);">Select features to see comparison</p>';
+        }
+        
+        function switchView(viewName) {
+            document.querySelectorAll('.view-section').forEach(section => {
+                section.classList.remove('active');
+            });
+            
+            document.querySelectorAll('.btn').forEach(btn => {
+                btn.classList.remove('active');
+            });
+            
+            document.getElementById(viewName).classList.add('active');
+            event.target.classList.add('active');
+        }
+        
+        // Initialize on load
+        init();
+    </script>
+</body>
+</html>
